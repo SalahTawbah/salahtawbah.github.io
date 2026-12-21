@@ -1,0 +1,213 @@
+/* Shared shell and type echo the iPhone reading view. */
+:root {
+  color-scheme: dark;
+  --night: #071a2b;
+  --ink: #fff9ee;
+  --gold: #f6d499;
+  --soft: #c7d6e3;
+  --muted: #abbed0;
+  --line: rgba(195, 222, 243, .18);
+  --book: Baskerville, "Baskerville Old Face", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --gutter: max(5vw, 24px, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+*, *::before, *::after { box-sizing: border-box }
+html { background: var(--night); color: var(--ink); -webkit-text-size-adjust: 100%; scroll-behavior: smooth }
+body { margin: 0; font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif }
+:lang(ar) { letter-spacing: normal }
+html:lang(ar) { --book: "Geeza Pro", "Noto Naskh Arabic", "Times New Roman", serif }
+body:lang(ar) { font-family: "Geeza Pro", "Noto Sans Arabic", Tahoma, Arial, sans-serif; line-height: 1.9 }
+a { color: var(--gold); text-underline-offset: .2em }
+a, summary { -webkit-tap-highlight-color: #f6d49930; transition: color .18s, background-color .18s }
+a:hover { color: var(--ink) }
+summary { cursor: pointer }
+:is(a, summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px }
+::selection { background: #f6d499; color: #071a2b }
+.wrap { width: min(74rem, 100% - 2 * var(--gutter)); margin-inline: auto }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip-link:focus { position: fixed; z-index: 10; inset-block-start: 1rem; inset-inline-start: 1rem; padding: .75rem 1rem; color: var(--night); background: var(--gold) }
+.site-header { position: relative; z-index: 3; padding-top: env(safe-area-inset-top) }
+.header-row, .footer-row { display: flex; align-items: center; justify-content: space-between; column-gap: clamp(1.5rem, 4vw, 3.8rem) }
+.header-row { padding-block: 1.45rem; border-bottom: 1px solid var(--line) }
+.site-header a, .site-footer a, .home main a { text-decoration: none }
+.brand, .footer-row > bdi { font: 1.74rem/1.15 Baskerville, "Iowan Old Style", Georgia, serif; letter-spacing: -.025em; color: var(--ink) }
+.brand { display: inline-flex; align-items: center; gap: .72rem; margin-inline-end: auto; min-height: 44px }
+.brand img { border-radius: 24%; box-shadow: 0 0 0 1px #f6d49952 }
+.page-nav, .footer-row nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 clamp(1.3rem, 3vw, 2.6rem) }
+.page-nav a, .footer-row a, .languages summary, .languages a {
+  font-size: .945rem; font-weight: 500; display: inline-flex; align-items: center;
+  min-height: 44px; color: var(--soft);
+}
+.page-nav a { position: relative }
+.page-nav a[aria-current="page"], .page-nav a:hover, .footer-row a:hover, .languages summary:hover, .languages a:hover { color: var(--gold) }
+.page-nav a[aria-current="page"]::after {
+  content: ""; position: absolute; bottom: 2px; left: calc(50% - 2px); width: 4px; height: 4px;
+  transform: rotate(45deg); background: currentColor;
+}
+.languages { position: relative; z-index: 1 }
+.languages summary, .home-answers summary { list-style: none }
+.languages summary::-webkit-details-marker, .home-answers summary::-webkit-details-marker { display: none }
+.languages summary { gap: .52rem; padding-inline-start: 1rem; padding-inline-end: .28rem; border-inline-start: 1px solid var(--line) }
+.languages summary::after {
+  content: ""; width: .43rem; height: .43rem; border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); margin-inline-start: .15rem;
+}
+.languages[open] summary::after { transform: translateY(2px) rotate(225deg) }
+.languages > div {
+  position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + .55rem); width: 10.75rem;
+  padding: .4rem; background: #102b42; border: 1px solid var(--line); border-radius: 1rem;
+  box-shadow: 0 14px 46px #0007;
+}
+.languages a { width: 100%; padding: .32rem .8rem; border-radius: .65rem }
+.languages a:hover { background: #ffffff0a }
+.languages a[aria-current=true] { color: var(--gold); background: #f6d49910 }
+.languages a[aria-current=true]::after {
+  content: ""; width: .42em; height: .79em; border: solid currentColor; border-width: 0 1.7px 1.7px 0;
+  margin-inline-start: auto; transform: translateY(-2px) rotate(45deg);
+}
+.site-footer { border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom) }
+.footer-row { padding-block: 2rem; flex-wrap: wrap; row-gap: .65rem }
+.footer-row > bdi { color: var(--gold); font-size: 1.4rem }
+.footer-row a { color: var(--muted) }
+
+/* The lake runs behind the heading, then dissolves into the page. */
+.home-hero { position: relative; isolation: isolate; overflow: clip }
+.home-painting {
+  position: absolute; z-index: -1; inset-block: 0; inset-inline-end: max(0px, (100% - 110rem) / 2);
+  width: min(74%, 77rem); pointer-events: none;
+}
+.home-painting img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 49%; display: block }
+.home-painting::after {
+  content: ""; position: absolute; inset: -1px;
+  background: linear-gradient(to right, var(--night) 0%, rgba(7,26,43,.95) 9%, rgba(7,26,43,.67) 24%, transparent 44%),
+              linear-gradient(to bottom, var(--night) 0%, transparent 18%, transparent 72%, var(--night) 100%);
+}
+@media (min-width: 110rem) {
+  .home-painting { mask-image: linear-gradient(to right, #000 86%, transparent) }
+}
+html[dir=rtl] :is(.home-painting, .forward) { transform: scaleX(-1) }
+.hero-copy {
+  width: 49%; min-height: clamp(35rem, 46vw, 42rem); display: flex;
+  flex-direction: column; justify-content: center; align-items: flex-start;
+  padding-block: clamp(3rem, 5.8vw, 6rem) clamp(4.4rem, 7.5vw, 8rem);
+}
+.home main :is(p, h1, h2, h3) { margin: 0 }
+.home main :is(h1, h2, h3) { font-family: var(--book); font-weight: 400; text-wrap: balance }
+.home-kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .73rem; color: var(--gold);
+  font-size: .74rem; line-height: 1.6; letter-spacing: .15em; font-weight: 600; text-transform: uppercase;
+}
+.home-kicker svg { width: 14px; height: 14px }
+.home-kicker:lang(ar) { font-size: .98rem; letter-spacing: normal; text-transform: none }
+.home main .home-hero h1 { font-size: clamp(3.3rem, 6.6vw, 5.95rem); line-height: 1; letter-spacing: -.037em; margin-block: 1.35rem 1.45rem }
+.home main .home-hero h1:lang(fr) { font-size: clamp(3.05rem, 5.74vw, 5.05rem) }
+.home main .home-hero h1:lang(ar) { line-height: 1.22; letter-spacing: 0; margin-block: .95rem 1rem }
+.home-hero h1 em { display: block; color: var(--gold); font-weight: 400 }
+.home-hero h1 em:lang(ar) { font-style: normal }
+.hero-intro { font-size: clamp(1.07rem, 1.35vw, 1.235rem); color: var(--soft); line-height: 1.67; max-width: 27em; text-wrap: pretty }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem clamp(1.2rem, 2.5vw, 2.1rem); margin-top: 2.05rem }
+.discover, .home-text-link { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; font-size: 1rem; font-weight: 550; line-height: 1.4; min-height: 48px }
+.discover {
+  border-radius: 1rem; padding: 1.04rem 1.45rem; gap: .9rem; color: var(--night);
+  background: linear-gradient(110deg, #ffe6b5, #f2cc8c); box-shadow: 0 4px 26px #020d1766;
+  transition: filter .23s, transform .23s;
+}
+.discover:hover { color: var(--night); filter: brightness(1.06); transform: translateY(-2px) }
+.discover:active { transform: translateY(1px) scale(.985) }
+.home-text-link { color: var(--gold) }
+.home-text-link:hover span { text-decoration: underline }
+.gold-rule { display: flex; align-items: center; gap: 1.2rem; color: var(--gold); width: 100% }
+.gold-rule::before, .gold-rule::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, #f6d4990a, #f6d49973) }
+.gold-rule::after { transform: scaleX(-1) }
+.gold-rule svg { width: 15px; height: 15px }
+html[dir=rtl] .gold-rule { direction: ltr }
+.arch-def { position: absolute }
+.home-inside { text-align: center; padding-bottom: clamp(4rem, 8vw, 7.8rem); scroll-margin-top: 1.5rem }
+.home main h2 { font-size: clamp(2.2rem, 3.9vw, 3.45rem); letter-spacing: -.025em; line-height: 1.14 }
+.home main h2:lang(ar) { line-height: 1.4; letter-spacing: 0 }
+.home main .home-inside h2 { margin-block: clamp(2.4rem, 4.2vw, 4.2rem) clamp(2rem, 3.4vw, 3.5rem) }
+.home-chapters { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(1.3rem, 3vw, 2.9rem) }
+.arch { display: block; width: min(12rem, 83%); margin: 0 auto 1.4rem; overflow: visible }
+.home main .home-chapters h3 { font-size: clamp(1.45rem, 2vw, 1.76rem); line-height: 1.2; color: var(--ink); margin-block-end: .68rem }
+.home-chapters p, .home-answers p { font-size: 1rem; line-height: 1.7; color: var(--soft); text-wrap: pretty }
+.home main p:lang(ar) { line-height: 1.86 }
+.home-questions {
+  display: grid; grid-template-columns: 36% 1fr; column-gap: 7%; row-gap: 2rem;
+  padding-block: clamp(3.2rem, 6vw, 6rem) clamp(4rem, 8vw, 7.5rem);
+  border-top: 1px solid var(--line);
+}
+.home-questions .home-text-link { margin-top: .9rem }
+.home-answers details { border-bottom: 1px solid var(--line) }
+.home-answers summary {
+  position: relative; font-size: clamp(1.05rem,1.62vw,1.29rem); color: var(--ink);
+  padding-block: 1.4rem; padding-inline-end: 2.8rem; line-height: 1.48;
+}
+.home-answers summary:hover, .home-answers [open] summary { color: var(--gold) }
+.home-answers summary::after {
+  content: ""; position: absolute; width: 1rem; height: 1rem; inset-inline-end: .45rem;
+  top: 50%; transform: translateY(-50%); color: var(--gold);
+  background: linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,
+              linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;
+}
+.home-answers [open] summary::after { background-size: 100% 1.5px, 0 0 }
+.home main .home-answers p { padding-bottom: 1.5rem; max-width: 59ch }
+@media (max-width: 61rem) {
+  .header-row { column-gap: 1.6rem }
+  .page-nav { gap: 0 1.25rem }
+  .home-chapters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.8rem }
+  .arch { width: 10rem }
+  .hero-copy { width: 51% }
+  .hero-actions { column-gap: 1.1rem }
+  .discover { padding-inline: 1.15rem }
+}
+@media (max-width: 49rem) {
+  .header-row { display: grid; grid-template-columns: 1fr auto; column-gap: .65rem; padding-block: .95rem .45rem; row-gap: .36rem }
+  .page-nav { grid-area: 2 / 1 / 3 / -1; justify-content: space-between; gap: 0 1rem }
+  .languages { grid-area: 1 / 2 }
+  .languages summary { padding-inline-start: .5rem; border: 0 }
+  .brand { font-size: 1.53rem; gap: .6rem }
+  .brand img { width: 36px; height: 36px }
+  .home-painting { width: 100%; height: clamp(14rem, 61vw, 23rem) }
+  .home-painting img { object-position: 50% 55% }
+  .home-painting::after { background: linear-gradient(to bottom, #071a2ba3, transparent 16%, transparent 64%, var(--night)) }
+  .hero-copy {
+    width: min(100%, 33rem); min-height: auto; align-items: center; margin-inline: auto;
+    padding-block: clamp(13rem, 58vw, 21.7rem) 3rem; text-align: center;
+  }
+  .home-kicker { justify-content: center }
+  .home main .home-hero h1 { font-size: clamp(2.7rem, 12vw, 4.45rem); margin-block: 1rem 1.15rem }
+  .home main .home-hero h1:lang(fr) { font-size: clamp(2.2rem, 10.8vw, 3.9rem) }
+  .hero-intro { font-size: 1.05rem; text-wrap: balance }
+  .hero-actions { justify-content: center; margin-top: 1.55rem }
+  .home-questions { grid-template-columns: 100%; row-gap: .4rem }
+  .home-questions .home-text-link { margin-top: .28rem }
+  .home-answers summary { padding-inline-end: 2rem }
+}
+@media (max-width: 37.5rem) {
+  :root { --gutter: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right)) }
+  .page-nav a, .languages summary { font-size: .875rem }
+  .home-chapters { grid-template-columns: minmax(0, 1fr); text-align: start; gap: 2rem }
+  .home-chapters article { display: grid; grid-template-columns: 27% minmax(0,1fr); align-items: start; gap: 1rem }
+  .arch { width: 100%; margin: .25rem auto 0 }
+  .home main .home-chapters h3 { font-size: 1.48rem; margin-block-end: .38rem }
+  .home-chapters p { font-size: .96rem }
+  .hero-actions { column-gap: 1.3rem }
+  .discover, .home-text-link { font-size: .95rem }
+  .discover { padding: .95rem 1rem; gap: .55rem }
+  .home-kicker { font-size: .68rem; gap: .6rem }
+  .footer-row { flex-direction: column; align-items: start; padding-block: 1.7rem }
+}
+@media (max-width: 23.1rem) {
+  :root { --gutter: max(.95rem, env(safe-area-inset-left), env(safe-area-inset-right)) }
+  .languages summary svg { display: none }
+  .brand { font-size: 1.36rem; gap: .45rem }
+  .brand img { width: 32px; height: 32px }
+  .page-nav { gap: 0 .45rem }
+  .page-nav a { font-size: .795rem }
+  .hero-actions { flex-direction: column; row-gap: .25rem; width: 100% }
+  .discover { width: min(100%, 17rem) }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .home *, .languages * { transition: none !important }
+  .discover:hover, .discover:active { transform: none }
+}
